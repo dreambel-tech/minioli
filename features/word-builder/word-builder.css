@@ -407,42 +407,6 @@
   padding: clamp(20px, 3vw, 32px) 0;
 }
 
-.word-builder__accent-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid #eee3d5;
-}
-
-.word-builder__accent-title {
-  color: var(--minioli-ink);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.word-builder__accent-tip {
-  color: var(--minioli-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.accent-grid {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: clamp(7px, 1.2vw, 11px);
-  margin-top: 10px;
-}
-
-.accent-grid .letter-key {
-  min-height: clamp(42px, 5vw, 56px);
-  border-radius: 14px;
-  font-size: clamp(1.05rem, 2vw, 1.55rem);
-}
-
 .letter-key {
   display: grid;
   min-width: 0;
@@ -463,6 +427,79 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+}
+
+.letter-key-shell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.letter-key-shell .letter-key {
+  width: 100%;
+}
+
+.letter-key--has-accents {
+  position: relative;
+}
+
+.letter-key__accent-indicator {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.letter-key__accent-menu {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid #eadfce;
+  border-radius: 15px;
+  background: #fffdf9;
+  box-shadow: 0 12px 25px rgba(48, 40, 59, 0.2);
+  transform: translateX(-50%);
+}
+
+.letter-key__accent-option {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: #f0eaff;
+  color: var(--minioli-purple-dark);
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 900;
+  touch-action: manipulation;
+}
+
+.letter-key__accent-option:hover,
+.letter-key__accent-option:focus-visible {
+  background: #dfd6ff;
+}
+
+.keyboard-grid .letter-key-shell:nth-child(9n + 1) .letter-key__accent-menu {
+  right: auto;
+  left: 0;
+  transform: none;
+}
+
+.keyboard-grid .letter-key-shell:nth-child(9n) .letter-key__accent-menu {
+  right: 0;
+  left: auto;
+  transform: none;
 }
 
 .letter-key:hover:not(:disabled) {
@@ -605,9 +642,30 @@
     padding: 20px 0 22px;
   }
 
-  .accent-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 7px;
+  .letter-key__accent-option {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+  }
+
+  .keyboard-grid .letter-key-shell:nth-child(9n + 1) .letter-key__accent-menu,
+  .keyboard-grid .letter-key-shell:nth-child(9n) .letter-key__accent-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .keyboard-grid .letter-key-shell:nth-child(6n + 1) .letter-key__accent-menu {
+    right: auto;
+    left: 0;
+    transform: none;
+  }
+
+  .keyboard-grid .letter-key-shell:nth-child(6n) .letter-key__accent-menu {
+    right: 0;
+    left: auto;
+    transform: none;
   }
 
   .letter-key {

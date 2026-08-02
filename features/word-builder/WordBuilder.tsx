@@ -7,7 +7,7 @@ import {
   WordDisplay,
 } from "./components/WordDisplay/WordDisplay";
 import {
-  ACCENT_KEYS,
+  ACCENT_VARIANTS,
   KEYBOARD_ROWS,
   KEY_TONES,
   MAX_LETTERS,
@@ -17,6 +17,7 @@ import "./word-builder.css";
 export function WordBuilder() {
   const [letters, setLetters] = useState<string[]>([]);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [openAccentLetter, setOpenAccentLetter] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState(
     "Choisis une grande lettre pour commencer.",
   );
@@ -38,6 +39,7 @@ export function WordBuilder() {
   }, []);
 
   const addLetter = (letter: string) => {
+    setOpenAccentLetter(null);
     if (letters.length >= MAX_LETTERS) {
       setAnnouncement(`Le mot est déjà long de ${MAX_LETTERS} lettres.`);
       return;
@@ -54,6 +56,7 @@ export function WordBuilder() {
     }
 
     stopSpeaking();
+    setOpenAccentLetter(null);
     const removedLetter = letters[letters.length - 1];
     setLetters((currentLetters) => currentLetters.slice(0, -1));
     setAnnouncement(`${removedLetter} retirée.`);
@@ -61,6 +64,7 @@ export function WordBuilder() {
 
   const resetWord = () => {
     stopSpeaking();
+    setOpenAccentLetter(null);
     setLetters([]);
     setAnnouncement("Le mot est effacé. Choisis une lettre pour recommencer.");
   };
@@ -184,31 +188,21 @@ export function WordBuilder() {
                   key={letter}
                   letter={letter}
                   tone={KEY_TONES[index % KEY_TONES.length]}
+                  accentLetters={ACCENT_VARIANTS[letter]}
+                  accentsOpen={openAccentLetter === letter}
                   disabled={letters.length >= MAX_LETTERS}
-                  onSelect={addLetter}
-                />
-              ))}
-            </div>
-
-            <div className="word-builder__accent-heading">
-              <span className="word-builder__accent-title">Accents</span>
-              <span className="word-builder__accent-tip">Pour écrire juste</span>
-            </div>
-
-            <div className="accent-grid" aria-label="Lettres accentuées">
-              {ACCENT_KEYS.map((letter, index) => (
-                <LetterKey
-                  key={letter}
-                  letter={letter}
-                  tone={KEY_TONES[index % KEY_TONES.length]}
-                  disabled={letters.length >= MAX_LETTERS}
+                  onOpenAccents={() =>
+                    setOpenAccentLetter((currentLetter) =>
+                      currentLetter === letter ? null : letter,
+                    )
+                  }
                   onSelect={addLetter}
                 />
               ))}
             </div>
 
             <p className="word-builder__hint">
-              Appuie sur les grandes lettres pour construire ton mot.
+              Touche une lettre, ou garde le doigt dessus pour voir ses accents.
             </p>
           </section>
         </section>
