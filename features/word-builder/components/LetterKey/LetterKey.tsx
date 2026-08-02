@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { KeyTone } from "../../keyboard";
 
 type LetterKeyProps = {
@@ -20,9 +21,38 @@ export function LetterKey({
   onSelect,
 }: LetterKeyProps) {
   const hasAccents = accentLetters.length > 0;
+  const keyShellRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!accentsOpen) {
+      return;
+    }
+
+    const closeFromOutside = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Node && !keyShellRef.current?.contains(target)) {
+        onToggleAccents?.();
+      }
+    };
+
+    const closeWithEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onToggleAccents?.();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeFromOutside);
+    document.addEventListener("keydown", closeWithEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeFromOutside);
+      document.removeEventListener("keydown", closeWithEscape);
+    };
+  }, [accentsOpen, onToggleAccents]);
 
   return (
     <div
+      ref={keyShellRef}
       className={`letter-key-shell${hasAccents ? " letter-key-shell--split" : ""}${disabled ? " letter-key-shell--disabled" : ""}`}
       data-tone={hasAccents ? tone : undefined}
     >
