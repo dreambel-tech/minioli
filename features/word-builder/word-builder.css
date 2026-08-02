@@ -784,33 +784,39 @@
 @keyframes accent-menu-exit-vertical {
   from {
     opacity: 1;
-    transform: translateX(-50%) translateY(0) scaleX(1) scaleY(1);
+    scale: 1;
+    translate: 0 0;
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) translateY(2px) scaleX(0.94) scaleY(0.08);
+    scale: 0.92;
+    translate: 0 7px;
   }
 }
 
 @keyframes accent-menu-exit-vertical-edge {
   from {
     opacity: 1;
-    transform: translateY(0) scaleX(1) scaleY(1);
+    scale: 1;
+    translate: 0 0;
   }
   to {
     opacity: 0;
-    transform: translateY(2px) scaleX(0.94) scaleY(0.08);
+    scale: 0.92;
+    translate: 0 7px;
   }
 }
 
 @keyframes accent-option-exit {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    scale: 1;
+    translate: 0 0;
   }
   to {
     opacity: 0;
-    transform: translateY(5px) scale(0.84);
+    scale: 0.84;
+    translate: 0 5px;
   }
 }
 
