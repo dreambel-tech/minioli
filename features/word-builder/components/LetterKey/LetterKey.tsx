@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyTone } from "../../keyboard";
 
-const ACCENT_OPTION_EXIT_MS = 170;
-const ACCENT_OPTION_EXIT_STAGGER_MS = 40;
-const ACCENT_BUBBLE_EXIT_DELAY_MS = 20;
-const ACCENT_BUBBLE_EXIT_MS = 220;
+const ACCENT_OPTION_EXIT_MS = 120;
+const ACCENT_OPTION_EXIT_STAGGER_MS = 25;
+const ACCENT_BUBBLE_EXIT_DELAY_MS = 10;
+const ACCENT_BUBBLE_EXIT_MS = 140;
 
 type LetterKeyProps = {
   letter: string;
