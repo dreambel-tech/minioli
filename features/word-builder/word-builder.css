@@ -489,14 +489,19 @@
   min-width: 0;
 }
 
+.letter-key-shell:not(.letter-key-shell--split) {
+  margin-inline: clamp(2px, 0.45vw, 5px);
+}
+
 .letter-key-shell .letter-key {
   width: 100%;
 }
 
 .letter-key-shell--split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(30px, 3vw, 34px);
+  grid-template-columns: minmax(0, 1fr) clamp(28px, 2.4vw, 30px);
   gap: 2px;
+  margin-inline: -1px;
   border-radius: 17px;
 }
 
