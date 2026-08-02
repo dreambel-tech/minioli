@@ -631,8 +631,8 @@
 
 .letter-key__accent-menu--closing {
   pointer-events: none;
-  transform-origin: right center;
-  animation: accent-menu-exit-centered 140ms cubic-bezier(0.4, 0, 1, 1) 205ms both;
+  transform-origin: center bottom;
+  animation: accent-menu-exit-vertical 140ms cubic-bezier(0.4, 0, 1, 1) 205ms both;
 }
 
 .letter-key__accent-menu--closing .letter-key__accent-option {
@@ -710,7 +710,7 @@
 
 .keyboard-grid .letter-key-shell:nth-child(6n + 1) .letter-key__accent-menu--closing,
 .keyboard-grid .letter-key-shell:nth-child(6n) .letter-key__accent-menu--closing {
-  animation-name: accent-menu-exit-edge;
+  animation-name: accent-menu-exit-vertical-edge;
 }
 
 .letter-key:hover:not(:disabled) {
@@ -793,25 +793,25 @@
   }
 }
 
-@keyframes accent-menu-exit-centered {
+@keyframes accent-menu-exit-vertical {
   from {
     opacity: 1;
     transform: translateX(-50%) translateY(0) scaleX(1) scaleY(1);
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) translateY(2px) scaleX(0.08) scaleY(0.9);
+    transform: translateX(-50%) translateY(2px) scaleX(0.94) scaleY(0.08);
   }
 }
 
-@keyframes accent-menu-exit-edge {
+@keyframes accent-menu-exit-vertical-edge {
   from {
     opacity: 1;
     transform: translateY(0) scaleX(1) scaleY(1);
   }
   to {
     opacity: 0;
-    transform: translateY(2px) scaleX(0.08) scaleY(0.9);
+    transform: translateY(2px) scaleX(0.94) scaleY(0.08);
   }
 }
 
@@ -953,12 +953,12 @@
 
   .keyboard-grid .letter-key-shell:nth-child(6n + 1) .letter-key__accent-menu--closing,
   .keyboard-grid .letter-key-shell:nth-child(6n) .letter-key__accent-menu--closing {
-    animation-name: accent-menu-exit-centered;
+    animation-name: accent-menu-exit-vertical;
   }
 
   .keyboard-grid .letter-key-shell:nth-child(4n + 1) .letter-key__accent-menu--closing,
   .keyboard-grid .letter-key-shell:nth-child(4n) .letter-key__accent-menu--closing {
-    animation-name: accent-menu-exit-edge;
+    animation-name: accent-menu-exit-vertical-edge;
   }
 
   .letter-key {
