@@ -22,14 +22,17 @@ export function LetterKey({
   const hasAccents = accentLetters.length > 0;
 
   return (
-    <div className="letter-key-shell">
+    <div
+      className={`letter-key-shell${hasAccents ? " letter-key-shell--split" : ""}${disabled ? " letter-key-shell--disabled" : ""}`}
+      data-tone={hasAccents ? tone : undefined}
+    >
       <button
-        className={`letter-key${hasAccents ? " letter-key--has-accents" : ""}`}
+        className="letter-key"
         data-tone={tone}
         type="button"
         aria-label={
           hasAccents
-            ? `Ajouter la lettre ${letter}. Un bouton à côté affiche ses accents.`
+            ? `Ajouter la lettre ${letter}. Le bouton à côté ouvre ses accents.`
             : `Ajouter la lettre ${letter}`
         }
         disabled={disabled}
@@ -48,7 +51,7 @@ export function LetterKey({
           disabled={disabled}
           onClick={onToggleAccents}
         >
-          ´
+          <span className="letter-key__accent-chevron" aria-hidden="true" />
         </button>
       ) : null}
 

@@ -247,7 +247,7 @@ export function WordBuilder() {
             </div>
 
             <p className="word-builder__hint">
-              Touche une lettre. Le petit bouton ´ ouvre ses accents.
+              Touche une lettre. La petite flèche ouvre ses accents.
             </p>
           </section>
         </section>
