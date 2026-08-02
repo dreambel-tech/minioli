@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyTone } from "../../keyboard";
 
-const ACCENT_MENU_CLOSE_MS = 320;
+const ACCENT_OPTION_EXIT_MS = 170;
+const ACCENT_OPTION_EXIT_STAGGER_MS = 40;
+const ACCENT_BUBBLE_EXIT_DELAY_MS = 20;
+const ACCENT_BUBBLE_EXIT_MS = 220;
 
 type LetterKeyProps = {
   letter: string;
@@ -39,10 +42,13 @@ export function LetterKey({
     }
 
     setMenuClosing(true);
+    const lastOptionExitAt =
+      ACCENT_OPTION_EXIT_MS +
+      Math.max(0, accentLetters.length - 1) * ACCENT_OPTION_EXIT_STAGGER_MS;
     const closeTimer = window.setTimeout(() => {
       setMenuMounted(false);
       setMenuClosing(false);
-    }, ACCENT_MENU_CLOSE_MS);
+    }, lastOptionExitAt + ACCENT_BUBBLE_EXIT_DELAY_MS + ACCENT_BUBBLE_EXIT_MS);
 
     return () => window.clearTimeout(closeTimer);
   }, [accentsOpen, menuMounted]);
@@ -113,6 +119,7 @@ export function LetterKey({
       {hasAccents && menuMounted ? (
         <div
           className={`letter-key__accent-menu${menuClosing ? " letter-key__accent-menu--closing" : ""}`}
+          data-option-count={accentLetters.length}
           role="group"
           aria-label={`Accents de la lettre ${letter}`}
         >

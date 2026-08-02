@@ -626,11 +626,11 @@
 
 .letter-key__accent-menu--closing {
   pointer-events: none;
-  animation: accent-menu-exit-centered 320ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: accent-menu-exit-centered 220ms cubic-bezier(0.4, 0, 1, 1) 310ms both;
 }
 
 .letter-key__accent-menu--closing .letter-key__accent-option {
-  animation: accent-option-exit 190ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: accent-option-exit 170ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 .letter-key__accent-menu--closing .letter-key__accent-option:nth-child(1) {
@@ -647,6 +647,39 @@
 
 .letter-key__accent-menu--closing .letter-key__accent-option:nth-child(4) {
   animation-delay: 0ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="1"] {
+  animation-delay: 190ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="2"] {
+  animation-delay: 230ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="3"] {
+  animation-delay: 270ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="1"] .letter-key__accent-option:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="2"] .letter-key__accent-option:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="2"] .letter-key__accent-option:nth-child(2),
+.letter-key__accent-menu--closing[data-option-count="3"] .letter-key__accent-option:nth-child(3) {
+  animation-delay: 0ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="3"] .letter-key__accent-option:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.letter-key__accent-menu--closing[data-option-count="3"] .letter-key__accent-option:nth-child(2) {
+  animation-delay: 40ms;
 }
 
 .letter-key__accent-option:hover,
@@ -754,22 +787,22 @@
 @keyframes accent-menu-exit-centered {
   from {
     opacity: 1;
-    transform: translateX(-50%) scale(1);
+    transform: translateX(-50%) translateY(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) scale(0.82);
+    transform: translateX(-50%) translateY(7px) scale(0.92);
   }
 }
 
 @keyframes accent-menu-exit-edge {
   from {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
   to {
     opacity: 0;
-    transform: scale(0.82);
+    transform: translateY(7px) scale(0.92);
   }
 }
 
