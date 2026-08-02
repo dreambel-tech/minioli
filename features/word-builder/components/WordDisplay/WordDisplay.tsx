@@ -1,5 +1,8 @@
 import type { CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MAX_LETTERS } from "../../keyboard";
+
+const MIN_WORD_SCALE = 0.3;
 
 type WordDisplayProps = {
   letters: readonly string[];
@@ -7,13 +10,48 @@ type WordDisplayProps = {
 
 export function WordDisplay({ letters }: WordDisplayProps) {
   const hasLetters = letters.length > 0;
-  const wordScale = Math.max(
-    0.45,
-    1 - Math.max(0, letters.length - 4) * 0.07,
-  );
+  const displayRef = useRef<HTMLDivElement>(null);
+  const lettersRef = useRef<HTMLSpanElement>(null);
+  const [wordScale, setWordScale] = useState(1);
+
+  useEffect(() => {
+    if (!hasLetters) {
+      return;
+    }
+
+    const display = displayRef.current;
+    const lettersElement = lettersRef.current;
+    if (!display || !lettersElement) {
+      return;
+    }
+
+    const updateScale = () => {
+      const styles = window.getComputedStyle(display);
+      const availableWidth =
+        display.clientWidth -
+        parseFloat(styles.paddingLeft) -
+        parseFloat(styles.paddingRight);
+      const naturalWidth = lettersElement.scrollWidth;
+      const fittedScale = Math.min(1, availableWidth / naturalWidth);
+
+      setWordScale(
+        Number.isFinite(fittedScale)
+          ? Math.max(MIN_WORD_SCALE, fittedScale)
+          : 1,
+      );
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(display);
+    observer.observe(lettersElement);
+
+    return () => observer.disconnect();
+  }, [hasLetters, letters.length]);
 
   return (
     <div
+      ref={displayRef}
       className={`word-display${hasLetters ? " word-display--filled" : ""}`}
       aria-live="polite"
       aria-label={
@@ -24,6 +62,7 @@ export function WordDisplay({ letters }: WordDisplayProps) {
     >
       {hasLetters ? (
         <span
+          ref={lettersRef}
           className="word-display__letters"
           style={{ "--word-scale": wordScale } as CSSProperties}
         >

@@ -28,27 +28,19 @@ export function LetterKey({
   const hasAccents = accentLetters.length > 0;
   const keyShellRef = useRef<HTMLDivElement>(null);
   const [menuMounted, setMenuMounted] = useState(accentsOpen);
-  const [menuClosing, setMenuClosing] = useState(false);
+  const menuClosing = menuMounted && !accentsOpen;
 
   useEffect(() => {
-    if (accentsOpen) {
-      setMenuMounted(true);
-      setMenuClosing(false);
+    if (accentsOpen || !menuMounted) {
       return;
     }
 
-    if (!menuMounted) {
-      return;
-    }
-
-    setMenuClosing(true);
     const lastOptionExitAt =
       ACCENT_OPTION_EXIT_MS +
       Math.max(0, accentLetters.length - 1) * ACCENT_OPTION_EXIT_STAGGER_MS;
     const closeTimer = window.setTimeout(
       () => {
         setMenuMounted(false);
-        setMenuClosing(false);
       },
       Math.max(
         lastOptionExitAt,
@@ -57,7 +49,7 @@ export function LetterKey({
     );
 
     return () => window.clearTimeout(closeTimer);
-  }, [accentsOpen, menuMounted]);
+  }, [accentsOpen, accentLetters.length, menuMounted]);
 
   useEffect(() => {
     if (!accentsOpen) {
@@ -116,13 +108,18 @@ export function LetterKey({
           aria-haspopup="true"
           aria-expanded={accentsOpen}
           disabled={disabled}
-          onClick={onToggleAccents}
+          onClick={() => {
+            if (!accentsOpen) {
+              setMenuMounted(true);
+            }
+            onToggleAccents?.();
+          }}
         >
           <span className="letter-key__accent-chevron" aria-hidden="true" />
         </button>
       ) : null}
 
-      {hasAccents && menuMounted ? (
+      {hasAccents && (menuMounted || accentsOpen) ? (
         <div
           className={`letter-key__accent-menu${menuClosing ? " letter-key__accent-menu--closing" : ""}`}
           data-option-count={accentLetters.length}
