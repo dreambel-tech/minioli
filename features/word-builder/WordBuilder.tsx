@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LetterKey } from "./components/LetterKey/LetterKey";
 import {
   WordCounter,
@@ -20,6 +20,7 @@ export function WordBuilder() {
   const [openAccentLetter, setOpenAccentLetter] = useState<string | null>(null);
   const [letterPronunciationEnabled, setLetterPronunciationEnabled] =
     useState(true);
+  const frenchVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const [announcement, setAnnouncement] = useState(
     "Choisis une grande lettre pour commencer.",
   );
@@ -27,9 +28,35 @@ export function WordBuilder() {
 
   const stopSpeaking = useCallback(() => {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+      const synthesis = window.speechSynthesis;
+      if (synthesis.speaking || synthesis.pending || synthesis.paused) {
+        synthesis.cancel();
+      }
     }
     setIsSpeaking(false);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+
+    const synthesis = window.speechSynthesis;
+    const loadFrenchVoice = () => {
+      const voices = synthesis.getVoices();
+      frenchVoiceRef.current =
+        voices.find((voice) => voice.lang.toLowerCase() === "fr-fr") ??
+        voices.find((voice) => voice.lang.toLowerCase().startsWith("fr")) ??
+        null;
+    };
+
+    loadFrenchVoice();
+    synthesis.addEventListener("voiceschanged", loadFrenchVoice);
+
+    return () => {
+      synthesis.removeEventListener("voiceschanged", loadFrenchVoice);
+      synthesis.cancel();
+    };
   }, []);
 
   const speakLetter = useCallback(
@@ -42,23 +69,28 @@ export function WordBuilder() {
         return;
       }
 
-      window.speechSynthesis.cancel();
+      const synthesis = window.speechSynthesis;
+      if (synthesis.speaking || synthesis.pending || synthesis.paused) {
+        synthesis.cancel();
+      }
+      synthesis.resume();
+
       const utterance = new SpeechSynthesisUtterance(letter.toLowerCase());
       utterance.lang = "fr-FR";
       utterance.rate = 0.78;
       utterance.pitch = 1.08;
-      window.speechSynthesis.speak(utterance);
+      const voice =
+        frenchVoiceRef.current ??
+        synthesis
+          .getVoices()
+          .find((candidate) => candidate.lang.toLowerCase().startsWith("fr"));
+      if (voice) {
+        utterance.voice = voice;
+      }
+      synthesis.speak(utterance);
     },
     [letterPronunciationEnabled],
   );
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
 
   const addLetter = (letter: string) => {
     setOpenAccentLetter(null);
@@ -68,9 +100,9 @@ export function WordBuilder() {
     }
 
     stopSpeaking();
+    speakLetter(letter);
     setLetters((currentLetters) => [...currentLetters, letter]);
     setAnnouncement(`${letter} ajoutée. Continue ou écoute ton mot.`);
-    speakLetter(letter);
   };
 
   const removeLastLetter = () => {
@@ -103,7 +135,12 @@ export function WordBuilder() {
       return;
     }
 
-    window.speechSynthesis.cancel();
+    const synthesis = window.speechSynthesis;
+    if (synthesis.speaking || synthesis.pending || synthesis.paused) {
+      synthesis.cancel();
+    }
+    synthesis.resume();
+
     const utterance = new SpeechSynthesisUtterance(word.toLowerCase());
     utterance.lang = "fr-FR";
     utterance.rate = 0.82;
@@ -121,7 +158,7 @@ export function WordBuilder() {
     };
 
     setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    synthesis.speak(utterance);
   };
 
   const toggleLetterPronunciation = () => {
