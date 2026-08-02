@@ -624,6 +624,31 @@
   animation-delay: 95ms;
 }
 
+.letter-key__accent-menu--closing {
+  pointer-events: none;
+  animation: accent-menu-exit 190ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.letter-key__accent-menu--closing .letter-key__accent-option {
+  animation: accent-option-exit 120ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.letter-key__accent-menu--closing .letter-key__accent-option:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.letter-key__accent-menu--closing .letter-key__accent-option:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.letter-key__accent-menu--closing .letter-key__accent-option:nth-child(3) {
+  animation-delay: 20ms;
+}
+
+.letter-key__accent-menu--closing .letter-key__accent-option:nth-child(4) {
+  animation-delay: 0ms;
+}
+
 .letter-key__accent-option:hover,
 .letter-key__accent-option:focus-visible {
   background: #dfd6ff;
@@ -718,6 +743,32 @@
     opacity: 1;
     scale: 1;
     translate: 0 0;
+  }
+}
+
+@keyframes accent-menu-exit {
+  from {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 7px;
+  }
+}
+
+@keyframes accent-option-exit {
+  from {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    scale: 0.84;
+    translate: 0 5px;
   }
 }
 

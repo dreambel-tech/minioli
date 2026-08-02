@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyTone } from "../../keyboard";
+
+const ACCENT_MENU_CLOSE_MS = 190;
 
 type LetterKeyProps = {
   letter: string;
@@ -22,6 +24,28 @@ export function LetterKey({
 }: LetterKeyProps) {
   const hasAccents = accentLetters.length > 0;
   const keyShellRef = useRef<HTMLDivElement>(null);
+  const [menuMounted, setMenuMounted] = useState(accentsOpen);
+  const [menuClosing, setMenuClosing] = useState(false);
+
+  useEffect(() => {
+    if (accentsOpen) {
+      setMenuMounted(true);
+      setMenuClosing(false);
+      return;
+    }
+
+    if (!menuMounted) {
+      return;
+    }
+
+    setMenuClosing(true);
+    const closeTimer = window.setTimeout(() => {
+      setMenuMounted(false);
+      setMenuClosing(false);
+    }, ACCENT_MENU_CLOSE_MS);
+
+    return () => window.clearTimeout(closeTimer);
+  }, [accentsOpen, menuMounted]);
 
   useEffect(() => {
     if (!accentsOpen) {
@@ -86,9 +110,9 @@ export function LetterKey({
         </button>
       ) : null}
 
-      {hasAccents && accentsOpen ? (
+      {hasAccents && menuMounted ? (
         <div
-          className="letter-key__accent-menu"
+          className={`letter-key__accent-menu${menuClosing ? " letter-key__accent-menu--closing" : ""}`}
           role="group"
           aria-label={`Accents de la lettre ${letter}`}
         >
