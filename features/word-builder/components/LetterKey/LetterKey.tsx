@@ -1,9 +1,4 @@
-import { useRef } from "react";
-import type { PointerEvent } from "react";
 import type { KeyTone } from "../../keyboard";
-
-const LONG_PRESS_DELAY = 460;
-const MOVE_CANCEL_DISTANCE = 10;
 
 type LetterKeyProps = {
   letter: string;
@@ -11,7 +6,7 @@ type LetterKeyProps = {
   accentLetters?: readonly string[];
   accentsOpen?: boolean;
   disabled?: boolean;
-  onOpenAccents?: () => void;
+  onToggleAccents?: () => void;
   onSelect: (letter: string) => void;
 };
 
@@ -21,65 +16,10 @@ export function LetterKey({
   accentLetters = [],
   accentsOpen = false,
   disabled = false,
-  onOpenAccents,
+  onToggleAccents,
   onSelect,
 }: LetterKeyProps) {
-  const longPressTimer = useRef<number | null>(null);
-  const pointerStart = useRef<{ x: number; y: number } | null>(null);
-  const openedByLongPress = useRef(false);
   const hasAccents = accentLetters.length > 0;
-
-  const clearLongPress = () => {
-    if (longPressTimer.current !== null) {
-      window.clearTimeout(longPressTimer.current);
-      longPressTimer.current = null;
-    }
-  };
-
-  const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (!hasAccents || disabled) {
-      return;
-    }
-
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
-
-    pointerStart.current = { x: event.clientX, y: event.clientY };
-    openedByLongPress.current = false;
-    clearLongPress();
-    longPressTimer.current = window.setTimeout(() => {
-      openedByLongPress.current = true;
-      onOpenAccents?.();
-    }, LONG_PRESS_DELAY);
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    if (!pointerStart.current) {
-      return;
-    }
-
-    const movedX = Math.abs(event.clientX - pointerStart.current.x);
-    const movedY = Math.abs(event.clientY - pointerStart.current.y);
-    if (movedX > MOVE_CANCEL_DISTANCE || movedY > MOVE_CANCEL_DISTANCE) {
-      clearLongPress();
-      pointerStart.current = null;
-    }
-  };
-
-  const handlePointerEnd = () => {
-    clearLongPress();
-    pointerStart.current = null;
-  };
-
-  const handleClick = () => {
-    if (openedByLongPress.current) {
-      openedByLongPress.current = false;
-      return;
-    }
-
-    onSelect(letter);
-  };
 
   return (
     <div className="letter-key-shell">
@@ -89,31 +29,28 @@ export function LetterKey({
         type="button"
         aria-label={
           hasAccents
-            ? `Ajouter la lettre ${letter}. Maintiens cette touche pour voir ses accents.`
+            ? `Ajouter la lettre ${letter}. Un bouton à côté affiche ses accents.`
             : `Ajouter la lettre ${letter}`
         }
-        aria-haspopup={hasAccents ? "true" : undefined}
-        aria-expanded={hasAccents ? accentsOpen : undefined}
         disabled={disabled}
-        onClick={handleClick}
-        onContextMenu={(event) => {
-          if (hasAccents) {
-            event.preventDefault();
-            onOpenAccents?.();
-          }
-        }}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
+        onClick={() => onSelect(letter)}
       >
         {letter}
-        {hasAccents ? (
-          <span className="letter-key__accent-indicator" aria-hidden="true">
-            ´
-          </span>
-        ) : null}
       </button>
+
+      {hasAccents ? (
+        <button
+          className="letter-key__accent-trigger"
+          type="button"
+          aria-label={`Afficher les accents de la lettre ${letter}`}
+          aria-haspopup="true"
+          aria-expanded={accentsOpen}
+          disabled={disabled}
+          onClick={onToggleAccents}
+        >
+          ´
+        </button>
+      ) : null}
 
       {hasAccents && accentsOpen ? (
         <div

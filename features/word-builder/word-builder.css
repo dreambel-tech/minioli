@@ -211,6 +211,60 @@
   letter-spacing: 0.05em;
 }
 
+.word-builder__keyboard-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.letter-voice-toggle {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid #e7dbcd;
+  border-radius: 999px;
+  background: #fffaf4;
+  color: var(--minioli-muted);
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.letter-voice-toggle--on {
+  border-color: #cfc2f4;
+  background: #f6f2ff;
+  color: var(--minioli-purple-dark);
+}
+
+.letter-voice-toggle__switch {
+  display: flex;
+  width: 30px;
+  height: 18px;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: #d8cfc3;
+  transition: background 140ms ease;
+}
+
+.letter-voice-toggle--on .letter-voice-toggle__switch {
+  justify-content: flex-end;
+  background: var(--minioli-purple);
+}
+
+.letter-voice-toggle__knob {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(48, 40, 59, 0.2);
+  transition: transform 140ms ease;
+}
+
 .word-builder__word-area {
   display: flex;
   flex: 1;
@@ -401,7 +455,7 @@
 
 .keyboard-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: clamp(7px, 1.2vw, 11px);
   margin: auto 0;
   padding: clamp(20px, 3vw, 32px) 0;
@@ -443,15 +497,36 @@
   position: relative;
 }
 
-.letter-key__accent-indicator {
+.letter-key__accent-trigger {
   position: absolute;
-  top: 5px;
-  right: 7px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.68rem;
+  z-index: 3;
+  top: 50%;
+  right: -6px;
+  display: grid;
+  width: 23px;
+  height: 32px;
+  place-items: center;
+  padding: 0 3px 0 5px;
+  border: 2px solid #e5dacc;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  background: #fffdf9;
+  box-shadow: 3px 2px 0 #e5dacc;
+  color: var(--minioli-purple);
+  cursor: pointer;
+  font-size: 0.82rem;
   font-weight: 900;
   line-height: 1;
-  pointer-events: none;
+  transform: translateY(-50%);
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 22% 100%, 0 50%);
+  touch-action: manipulation;
+}
+
+.letter-key__accent-trigger:hover,
+.letter-key__accent-trigger:focus-visible,
+.letter-key__accent-trigger[aria-expanded="true"] {
+  background: #f0eaff;
+  color: var(--minioli-purple-dark);
 }
 
 .letter-key__accent-menu {
@@ -490,13 +565,13 @@
   background: #dfd6ff;
 }
 
-.keyboard-grid .letter-key-shell:nth-child(9n + 1) .letter-key__accent-menu {
+.keyboard-grid .letter-key-shell:nth-child(8n + 1) .letter-key__accent-menu {
   right: auto;
   left: 0;
   transform: none;
 }
 
-.keyboard-grid .letter-key-shell:nth-child(9n) .letter-key__accent-menu {
+.keyboard-grid .letter-key-shell:nth-child(8n) .letter-key__accent-menu {
   right: 0;
   left: auto;
   transform: none;
@@ -637,9 +712,22 @@
   }
 
   .keyboard-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 7px;
     padding: 20px 0 22px;
+  }
+
+  .word-builder__keyboard-panel .word-builder__panel-heading {
+    flex-wrap: wrap;
+  }
+
+  .word-builder__keyboard-tools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .letter-voice-toggle {
+    min-height: 36px;
   }
 
   .letter-key__accent-option {
@@ -649,20 +737,20 @@
     font-size: 1.1rem;
   }
 
-  .keyboard-grid .letter-key-shell:nth-child(9n + 1) .letter-key__accent-menu,
-  .keyboard-grid .letter-key-shell:nth-child(9n) .letter-key__accent-menu {
+  .keyboard-grid .letter-key-shell:nth-child(8n + 1) .letter-key__accent-menu,
+  .keyboard-grid .letter-key-shell:nth-child(8n) .letter-key__accent-menu {
     right: auto;
     left: 50%;
     transform: translateX(-50%);
   }
 
-  .keyboard-grid .letter-key-shell:nth-child(6n + 1) .letter-key__accent-menu {
+  .keyboard-grid .letter-key-shell:nth-child(5n + 1) .letter-key__accent-menu {
     right: auto;
     left: 0;
     transform: none;
   }
 
-  .keyboard-grid .letter-key-shell:nth-child(6n) .letter-key__accent-menu {
+  .keyboard-grid .letter-key-shell:nth-child(5n) .letter-key__accent-menu {
     right: 0;
     left: auto;
     transform: none;

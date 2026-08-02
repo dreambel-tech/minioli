@@ -18,6 +18,8 @@ export function WordBuilder() {
   const [letters, setLetters] = useState<string[]>([]);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [openAccentLetter, setOpenAccentLetter] = useState<string | null>(null);
+  const [letterPronunciationEnabled, setLetterPronunciationEnabled] =
+    useState(true);
   const [announcement, setAnnouncement] = useState(
     "Choisis une grande lettre pour commencer.",
   );
@@ -29,6 +31,26 @@ export function WordBuilder() {
     }
     setIsSpeaking(false);
   }, []);
+
+  const speakLetter = useCallback(
+    (letter: string) => {
+      if (
+        !letterPronunciationEnabled ||
+        typeof window === "undefined" ||
+        !("speechSynthesis" in window)
+      ) {
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(letter.toLowerCase());
+      utterance.lang = "fr-FR";
+      utterance.rate = 0.78;
+      utterance.pitch = 1.08;
+      window.speechSynthesis.speak(utterance);
+    },
+    [letterPronunciationEnabled],
+  );
 
   useEffect(() => {
     return () => {
@@ -48,6 +70,7 @@ export function WordBuilder() {
     stopSpeaking();
     setLetters((currentLetters) => [...currentLetters, letter]);
     setAnnouncement(`${letter} ajoutée. Continue ou écoute ton mot.`);
+    speakLetter(letter);
   };
 
   const removeLastLetter = () => {
@@ -99,6 +122,10 @@ export function WordBuilder() {
 
     setIsSpeaking(true);
     window.speechSynthesis.speak(utterance);
+  };
+
+  const toggleLetterPronunciation = () => {
+    setLetterPronunciationEnabled((enabled) => !enabled);
   };
 
   return (
@@ -177,9 +204,27 @@ export function WordBuilder() {
                 <span className="word-builder__panel-kicker">Le clavier</span>
                 <p className="word-builder__panel-tip">Une touche = une lettre</p>
               </div>
-              <span className="word-builder__panel-icon" aria-hidden="true">
-                ABC
-              </span>
+              <div className="word-builder__keyboard-tools">
+                <button
+                  className={`letter-voice-toggle${letterPronunciationEnabled ? " letter-voice-toggle--on" : ""}`}
+                  type="button"
+                  aria-pressed={letterPronunciationEnabled}
+                  aria-label={
+                    letterPronunciationEnabled
+                      ? "Désactiver la dictée des lettres"
+                      : "Activer la dictée des lettres"
+                  }
+                  onClick={toggleLetterPronunciation}
+                >
+                  <span className="letter-voice-toggle__switch" aria-hidden="true">
+                    <span className="letter-voice-toggle__knob" />
+                  </span>
+                  <span>Dire les lettres</span>
+                </button>
+                <span className="word-builder__panel-icon" aria-hidden="true">
+                  ABC
+                </span>
+              </div>
             </div>
 
             <div className="keyboard-grid" aria-label="Lettres de l'alphabet">
@@ -191,7 +236,7 @@ export function WordBuilder() {
                   accentLetters={ACCENT_VARIANTS[letter]}
                   accentsOpen={openAccentLetter === letter}
                   disabled={letters.length >= MAX_LETTERS}
-                  onOpenAccents={() =>
+                  onToggleAccents={() =>
                     setOpenAccentLetter((currentLetter) =>
                       currentLetter === letter ? null : letter,
                     )
@@ -202,7 +247,7 @@ export function WordBuilder() {
             </div>
 
             <p className="word-builder__hint">
-              Touche une lettre, ou garde le doigt dessus pour voir ses accents.
+              Touche une lettre. Le petit bouton ´ ouvre ses accents.
             </p>
           </section>
         </section>
