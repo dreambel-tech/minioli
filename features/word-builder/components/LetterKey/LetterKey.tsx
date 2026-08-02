@@ -3,7 +3,6 @@ import type { KeyTone } from "../../keyboard";
 
 const ACCENT_OPTION_EXIT_MS = 120;
 const ACCENT_OPTION_EXIT_STAGGER_MS = 25;
-const ACCENT_BUBBLE_EXIT_DELAY_MS = 10;
 const ACCENT_BUBBLE_EXIT_MS = 140;
 
 type LetterKeyProps = {
@@ -48,7 +47,7 @@ export function LetterKey({
     const closeTimer = window.setTimeout(() => {
       setMenuMounted(false);
       setMenuClosing(false);
-    }, lastOptionExitAt + ACCENT_BUBBLE_EXIT_DELAY_MS + ACCENT_BUBBLE_EXIT_MS);
+    }, Math.max(lastOptionExitAt, ACCENT_BUBBLE_EXIT_MS));
 
     return () => window.clearTimeout(closeTimer);
   }, [accentsOpen, menuMounted]);
