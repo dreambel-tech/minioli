@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyTone } from "../../keyboard";
 
-const ACCENT_MENU_CLOSE_MS = 190;
+const ACCENT_MENU_CLOSE_MS = 320;
 
 type LetterKeyProps = {
   letter: string;
