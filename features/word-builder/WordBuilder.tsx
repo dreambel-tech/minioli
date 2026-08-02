@@ -6,7 +6,12 @@ import {
   WordCounter,
   WordDisplay,
 } from "./components/WordDisplay/WordDisplay";
-import { KEYBOARD_ROWS, KEY_TONES, MAX_LETTERS } from "./keyboard";
+import {
+  ACCENT_KEYS,
+  KEYBOARD_ROWS,
+  KEY_TONES,
+  MAX_LETTERS,
+} from "./keyboard";
 import "./word-builder.css";
 
 export function WordBuilder() {
@@ -175,6 +180,23 @@ export function WordBuilder() {
 
             <div className="keyboard-grid" aria-label="Lettres de l'alphabet">
               {KEYBOARD_ROWS.flat().map((letter, index) => (
+                <LetterKey
+                  key={letter}
+                  letter={letter}
+                  tone={KEY_TONES[index % KEY_TONES.length]}
+                  disabled={letters.length >= MAX_LETTERS}
+                  onSelect={addLetter}
+                />
+              ))}
+            </div>
+
+            <div className="word-builder__accent-heading">
+              <span className="word-builder__accent-title">Accents</span>
+              <span className="word-builder__accent-tip">Pour écrire juste</span>
+            </div>
+
+            <div className="accent-grid" aria-label="Lettres accentuées">
+              {ACCENT_KEYS.map((letter, index) => (
                 <LetterKey
                   key={letter}
                   letter={letter}

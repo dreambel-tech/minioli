@@ -33,6 +33,8 @@ test("server-renders the Minioli word builder", async () => {
   assert.match(html, /Choisis une lettre/);
   assert.match(html, /Écouter le mot/);
   assert.match(html, /Ajouter la lettre A/);
+  assert.match(html, /Ajouter la lettre É/);
+  assert.match(html, /Ajouter la lettre Ç/);
   assert.match(html, /lang="fr"/);
   assert.doesNotMatch(
     html,

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { MAX_LETTERS } from "../../keyboard";
 
 type WordDisplayProps = {
@@ -6,6 +7,10 @@ type WordDisplayProps = {
 
 export function WordDisplay({ letters }: WordDisplayProps) {
   const hasLetters = letters.length > 0;
+  const wordScale = Math.max(
+    0.45,
+    1 - Math.max(0, letters.length - 4) * 0.07,
+  );
 
   return (
     <div
@@ -18,11 +23,16 @@ export function WordDisplay({ letters }: WordDisplayProps) {
       }
     >
       {hasLetters ? (
-        letters.map((letter, index) => (
-          <span className="word-display__letter" key={`${letter}-${index}`}>
-            {letter}
-          </span>
-        ))
+        <span
+          className="word-display__letters"
+          style={{ "--word-scale": wordScale } as CSSProperties}
+        >
+          {letters.map((letter, index) => (
+            <span className="word-display__letter" key={`${letter}-${index}`}>
+              {letter}
+            </span>
+          ))}
+        </span>
       ) : (
         <span className="word-display__placeholder">Choisis une lettre</span>
       )}
