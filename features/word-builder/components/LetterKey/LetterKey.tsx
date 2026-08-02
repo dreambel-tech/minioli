@@ -3,7 +3,7 @@ import type { KeyTone } from "../../keyboard";
 
 const ACCENT_OPTION_EXIT_MS = 120;
 const ACCENT_OPTION_EXIT_STAGGER_MS = 25;
-const ACCENT_BUBBLE_EXIT_MS = 140;
+const ACCENT_BUBBLE_EXIT_MS = 200;
 
 type LetterKeyProps = {
   letter: string;
