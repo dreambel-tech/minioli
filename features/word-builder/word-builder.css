@@ -495,39 +495,13 @@
 
 .letter-key-shell--split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(36px, 4vw, 44px);
+  grid-template-columns: minmax(0, 1fr) clamp(30px, 3vw, 34px);
+  gap: 2px;
   border-radius: 17px;
-  box-shadow: 0 5px 0 rgba(48, 40, 59, 0.17);
-  transition:
-    transform 120ms ease,
-    filter 120ms ease,
-    opacity 120ms ease;
 }
 
 .letter-key-shell--split .letter-key {
-  border-radius: 17px 0 0 17px;
-  background: transparent !important;
-  box-shadow: none;
-}
-
-.letter-key-shell--split[data-tone="yellow"] {
-  background: #e8ad24;
-}
-
-.letter-key-shell--split[data-tone="coral"] {
-  background: var(--minioli-coral);
-}
-
-.letter-key-shell--split[data-tone="mint"] {
-  background: #3ca887;
-}
-
-.letter-key-shell--split[data-tone="sky"] {
-  background: #4b9ec2;
-}
-
-.letter-key-shell--split[data-tone="pink"] {
-  background: #d878a8;
+  border-radius: 17px 6px 6px 17px;
 }
 
 .letter-key__accent-trigger {
@@ -538,19 +512,40 @@
   padding: 0;
   border: 0;
   border-left: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 0 17px 17px 0;
+  border-radius: 6px 17px 17px 6px;
   background: transparent;
   color: #fff;
   cursor: pointer;
   font-weight: 900;
   line-height: 1;
+  box-shadow: 0 5px 0 rgba(48, 40, 59, 0.17);
   touch-action: manipulation;
+}
+
+.letter-key__accent-trigger[data-tone="yellow"] {
+  background: #e8ad24;
+}
+
+.letter-key__accent-trigger[data-tone="coral"] {
+  background: var(--minioli-coral);
+}
+
+.letter-key__accent-trigger[data-tone="mint"] {
+  background: #3ca887;
+}
+
+.letter-key__accent-trigger[data-tone="sky"] {
+  background: #4b9ec2;
+}
+
+.letter-key__accent-trigger[data-tone="pink"] {
+  background: #d878a8;
 }
 
 .letter-key__accent-trigger:hover,
 .letter-key__accent-trigger:focus-visible,
 .letter-key__accent-trigger[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.16);
+  filter: brightness(1.12);
 }
 
 .letter-key__accent-chevron {
@@ -587,7 +582,9 @@
   border-radius: 15px;
   background: #fffdf9;
   box-shadow: 0 12px 25px rgba(48, 40, 59, 0.2);
+  transform-origin: bottom center;
   transform: translateX(-50%);
+  animation: accent-menu-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .letter-key__accent-option {
@@ -603,6 +600,23 @@
   font-size: 1.25rem;
   font-weight: 900;
   touch-action: manipulation;
+  animation: accent-option-enter 160ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.letter-key__accent-option:nth-child(1) {
+  animation-delay: 20ms;
+}
+
+.letter-key__accent-option:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.letter-key__accent-option:nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.letter-key__accent-option:nth-child(4) {
+  animation-delay: 95ms;
 }
 
 .letter-key__accent-option:hover,
@@ -673,6 +687,32 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes accent-menu-enter {
+  from {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes accent-option-enter {
+  from {
+    opacity: 0;
+    scale: 0.84;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
   }
 }
 
@@ -805,6 +845,14 @@
     min-height: 53px;
     border-radius: 14px;
     font-size: 1.45rem;
+  }
+
+  .letter-key-shell--split .letter-key {
+    border-radius: 14px 6px 6px 14px;
+  }
+
+  .letter-key-shell--split .letter-key__accent-trigger {
+    border-radius: 6px 14px 14px 6px;
   }
 
   .word-builder__action {

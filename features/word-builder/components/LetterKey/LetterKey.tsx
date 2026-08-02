@@ -44,6 +44,7 @@ export function LetterKey({
       {hasAccents ? (
         <button
           className="letter-key__accent-trigger"
+          data-tone={tone}
           type="button"
           aria-label={`Afficher les accents de la lettre ${letter}`}
           aria-haspopup="true"
