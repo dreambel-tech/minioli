@@ -1,0 +1,54 @@
+:root {
+  --minioli-ink: #30283b;
+  --minioli-muted: #6e667b;
+  --minioli-cream: #fff8ed;
+  --minioli-surface: rgba(255, 255, 255, 0.9);
+  --minioli-border: #eadfce;
+  --minioli-purple: #6550c7;
+  --minioli-purple-dark: #40338f;
+  --minioli-yellow: #f8c94d;
+  --minioli-coral: #f27e68;
+  --minioli-mint: #5fc6a6;
+  --minioli-sky: #77c5e5;
+  --minioli-pink: #e597c1;
+  --minioli-shadow: 0 20px 45px rgba(74, 52, 39, 0.11);
+  --minioli-round: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--minioli-cream);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(248, 201, 77, 0.22), transparent 24rem),
+    radial-gradient(circle at 95% 24%, rgba(119, 197, 229, 0.2), transparent 27rem),
+    linear-gradient(135deg, #fffaf2 0%, #fff5e9 100%);
+  color: var(--minioli-ink);
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 4px solid rgba(101, 80, 199, 0.46);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(248, 201, 77, 0.7);
+  color: var(--minioli-ink);
+}
