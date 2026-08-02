@@ -26,9 +26,6 @@ export function WordDisplay({ letters }: WordDisplayProps) {
       ) : (
         <span className="word-display__placeholder">Choisis une lettre</span>
       )}
-      <span className="word-display__sparkle" aria-hidden="true">
-        ✦
-      </span>
     </div>
   );
 }

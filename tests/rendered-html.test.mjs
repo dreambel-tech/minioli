@@ -36,6 +36,6 @@ test("server-renders the Minioli word builder", async () => {
   assert.match(html, /lang="fr"/);
   assert.doesNotMatch(
     html,
-    /codex-preview|Your site is taking shape|react-loading-skeleton/i,
+    /codex-preview|Your site is taking shape|react-loading-skeleton|badge-dot|[\u{2728}\u{2726}\u{261d}\u{1f50a}]/iu,
   );
 });

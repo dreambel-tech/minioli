@@ -102,10 +102,7 @@ export function WordBuilder() {
             </span>
             <span className="word-builder__brand-name">minioli</span>
           </div>
-          <div className="word-builder__badge">
-            <span className="word-builder__badge-dot" aria-hidden="true" />
-            On joue avec les lettres
-          </div>
+          <div className="word-builder__badge">On joue avec les lettres</div>
         </header>
 
         <section className="word-builder__intro" aria-labelledby="page-title">
@@ -120,9 +117,10 @@ export function WordBuilder() {
           <section className="word-builder__panel word-builder__word-panel">
             <div className="word-builder__panel-heading">
               <span className="word-builder__panel-kicker">Mon mot</span>
-              <span className="word-builder__panel-icon" aria-hidden="true">
-                ✨
-              </span>
+              <span
+                className="word-builder__panel-icon word-builder__panel-icon--sparkle"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="word-builder__word-area">
@@ -157,7 +155,7 @@ export function WordBuilder() {
                 aria-label={isSpeaking ? "Réécouter le mot" : "Écouter le mot"}
               >
                 <span className="word-builder__audio-icon" aria-hidden="true">
-                  {isSpeaking ? "◌" : "🔊"}
+                  <span className="word-builder__audio-glyph" />
                 </span>
                 <span>{isSpeaking ? "J'écoute…" : "Écouter le mot"}</span>
               </button>
@@ -188,7 +186,6 @@ export function WordBuilder() {
             </div>
 
             <p className="word-builder__hint">
-              <span aria-hidden="true">☝</span>
               Appuie sur les grandes lettres pour construire ton mot.
             </p>
           </section>

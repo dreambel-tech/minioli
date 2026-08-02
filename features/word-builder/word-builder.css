@@ -97,14 +97,6 @@
   letter-spacing: 0.02em;
 }
 
-.word-builder__badge-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--minioli-mint);
-  box-shadow: 0 0 0 4px rgba(95, 198, 166, 0.18);
-}
-
 .word-builder__intro {
   max-width: 670px;
 }
@@ -199,6 +191,19 @@
   font-weight: 900;
 }
 
+.word-builder__panel-icon--sparkle {
+  position: relative;
+  color: #d4a52d;
+}
+
+.word-builder__panel-icon--sparkle::before {
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  content: "";
+}
+
 .word-builder__keyboard-panel .word-builder__panel-icon {
   background: #e4f3f9;
   color: #3a7891;
@@ -280,15 +285,6 @@
 .word-display__letter:nth-child(5n + 5) {
   background: #d878a8;
   transform: rotate(-3deg);
-}
-
-.word-display__sparkle {
-  position: absolute;
-  top: 12px;
-  right: 15px;
-  color: var(--minioli-yellow);
-  font-size: 1.25rem;
-  transform: rotate(15deg);
 }
 
 .word-builder__word-meta {
@@ -374,7 +370,37 @@
   place-items: center;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.19);
-  font-size: 1.35rem;
+}
+
+.word-builder__audio-glyph {
+  position: relative;
+  display: block;
+  width: 25px;
+  height: 22px;
+  color: #fff;
+}
+
+.word-builder__audio-glyph::before {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 11px;
+  background: currentColor;
+  clip-path: polygon(0 32%, 38% 32%, 100% 0, 100% 100%, 38% 68%, 0 68%);
+  content: "";
+}
+
+.word-builder__audio-glyph::after {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  width: 10px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  content: "";
 }
 
 .keyboard-grid {
@@ -435,16 +461,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   margin: 0;
   color: var(--minioli-muted);
   font-size: 0.79rem;
   font-weight: 700;
   text-align: center;
-}
-
-.word-builder__hint span {
-  font-size: 1.1rem;
 }
 
 .word-builder__status {
@@ -571,7 +592,6 @@
   .word-builder__audio-icon {
     width: 36px;
     height: 36px;
-    font-size: 1.1rem;
   }
 
   .word-builder__hint {
