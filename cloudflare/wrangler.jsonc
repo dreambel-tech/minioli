@@ -1,0 +1,16 @@
+// Kept out of the project root on purpose: vinext refuses a static build when it finds a root
+// wrangler config without the Cloudflare Vite plugin, which a static site does not need.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "minioli",
+  "compatibility_date": "2026-05-15",
+  // Static export only (`npm run build` writes dist/client): no Worker code, every request is a static asset.
+  "assets": {
+    "directory": "../dist/client",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "minioli.dreambel.tech", "custom_domain": true }],
+  // The public site lives only on its own domain: no duplicate on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false
+}
